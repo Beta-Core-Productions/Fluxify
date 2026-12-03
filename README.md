@@ -18,6 +18,7 @@
 
 ## Beta-Core Fork
 This is a fork of Eschryn's Fluxify. This fork fixes breaking issues such as new channel types.
+Note: To migrate, get the NuGet package of this fork. Namespaces remain the same.
 
 ## Getting Started
 See `Example.cs` for a simple starting point
