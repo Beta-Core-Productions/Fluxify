@@ -25,13 +25,15 @@ jobs:
           -p:RepositoryCommit=${{github.sha}} \
           -p:RepositoryBranch=main \
           -p:Version=${{github.ref_name}}
+    # Trusted publishing (OIDC) — nuget.org username must match the policy owner (Leilani).
     - name: NuGet Login
       uses: NuGet/login@v1
       id: nuGetLogin
       with:
-        user: ${{ secrets.NUGET_USER }}
+        user: Leilani
     - name: Publish to NuGet
       run: >
         dotnet nuget push './nuGetPackages/*.nupkg'  \
           --api-key "${{ steps.nuGetLogin.outputs.NUGET_API_KEY }}" \
-          --source https://api.nuget.org/v3/index.json
+          --source https://api.nuget.org/v3/index.json \
+          --skip-duplicate
