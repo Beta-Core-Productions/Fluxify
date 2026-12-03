@@ -7,15 +7,17 @@
     </PropertyGroup>
     
     <PropertyGroup>
-        <Authors>Eschryn</Authors>
-        <PackageTags>fluxer;bot;library;dotnet</PackageTags>
-        <Description>Fluxify is a .NET Library for building chat bots for the fluxer platform.</Description>
+        <!-- Drop-in namespaces stay Fluxify.*; NuGet IDs are BC.Fluxify.* -->
+        <PackageId>BC.$(MSBuildProjectName)</PackageId>
+        <Authors>Beta-Core Productions</Authors>
+        <PackageTags>fluxer;bot;library;dotnet;fluxify;beta-core</PackageTags>
+        <Description>Beta-Core fork of Fluxify — .NET library for Fluxer bots, with channel-type and API compatibility fixes.</Description>
         <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
         
         <PackageReadmeFile>README.md</PackageReadmeFile>
         
         <!-- Repository -->
-        <RepositoryUrl>https://github.com/Eschryn/Fluxify</RepositoryUrl>
+        <RepositoryUrl>https://github.com/Beta-Core-Productions/Fluxify</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
 
         <IncludeSource>true</IncludeSource>

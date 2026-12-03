@@ -14,9 +14,12 @@
 
 namespace Fluxify.Rest;
 
-public class RatelimitException(string code, string message, int retryAfter, bool global) : Exception(message)
+public class RatelimitException(string code, string message, double retryAfter, bool global) : Exception(message)
 {
     public string Code { get; } = code;
-    public int RetryAfter { get; } = retryAfter;
+
+    /// <summary>Seconds to wait (may be fractional).</summary>
+    public double RetryAfter { get; } = retryAfter;
+
     public bool Global { get; } = global;
 }

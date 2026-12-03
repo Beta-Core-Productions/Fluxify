@@ -1,8 +1,8 @@
 # Fluxify 
 .NET library for building applications that interact with fluxer
 
-[![NuGet Version](https://img.shields.io/nuget/v/Fluxify.Bot?style=flat-square)](https://www.nuget.org/packages/Fluxify.Bot)
-[![GitHub License](https://img.shields.io/github/license/Eschryn/Fluxify?style=flat-square)](LICENSE)
+[![NuGet Version](https://img.shields.io/nuget/v/BC.Fluxify.Bot?style=flat-square)](https://www.nuget.org/packages/BC.Fluxify.Bot)
+[![GitHub License](https://img.shields.io/github/license/Beta-Core-Productions/Fluxify?style=flat-square)](LICENSE)
 
 <!-- TOC -->
 * [Fluxify](#fluxify-)
@@ -16,11 +16,14 @@
     * [Help I cannot find request X](#help-i-cannot-find-request-x)
 <!-- TOC -->
 
+## Beta-Core Fork
+This is a fork of Eschryn's Fluxify. This fork fixes breaking issues such as new channel types.
+
 ## Getting Started
 See `Example.cs` for a simple starting point
 
 ### Building a Bot
-Start with the `Fluxify.Bot` package.
+Start with the `BC.Fluxify.Bot` package.
 ```csharp
 var cfg = new FluxerConfig
 {
@@ -66,7 +69,7 @@ await bot.RunAsync();
 ```
 
 ### Voice
-To connect to a voice channel you need the `Fluxify.Voice` package.
+To connect to a voice channel you need the `BC.Fluxify.Voice` package.
 Here is an example of how to play a file using ffmpeg.
 ```csharp
 // voice session is per voice channel connection
@@ -185,7 +188,7 @@ await bot.Gateway.UpdatePresenceAsync(
 
 ### ASP.NET Core
 To use Fluxify with ASP.NET Core register the core providers and RestClient in the dependency injection container.
-Additionally you need the `Fluxify.AspNetCore.Authentication` for the `AddFluxer` authentication option.
+Additionally you need the `BC.Fluxify.AspNetCore.Authentication` for the `AddFluxer` authentication option.
 Example setup for a webapp:
 ```cs
 builder.Services.AddFluxifyCore(sp => new FluxerConfig

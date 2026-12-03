@@ -14,7 +14,10 @@
 
 using System.Text.Json.Serialization;
 using Fluxify.Core.Types;
+using Fluxify.Dto.Channels.Forum;
+using Fluxify.Dto.Channels.Stage;
 using Fluxify.Dto.Channels.Text.Announcement;
+using Fluxify.Dto.Channels.Thread;
 
 namespace Fluxify.Dto.Channels;
 
@@ -26,4 +29,10 @@ namespace Fluxify.Dto.Channels;
 [JsonDerivedType(typeof(GroupDmChannelResponse), (int)ChannelType.GroupDm)]
 [JsonDerivedType(typeof(DmChannelResponse), (int)ChannelType.Dm)]
 [JsonDerivedType(typeof(GuildAnnouncementChannelResponse), (int)ChannelType.GuildAnnouncement)]
+[JsonDerivedType(typeof(GuildAnnouncementThreadResponse), (int)ChannelType.AnnouncementThread)]
+[JsonDerivedType(typeof(GuildPublicThreadResponse), (int)ChannelType.PublicThread)]
+[JsonDerivedType(typeof(GuildPrivateThreadResponse), (int)ChannelType.PrivateThread)]
+[JsonDerivedType(typeof(GuildStageVoiceChannelResponse), (int)ChannelType.GuildStageVoice)]
+[JsonDerivedType(typeof(GuildForumChannelResponse), (int)ChannelType.GuildForum)]
+[JsonDerivedType(typeof(GuildMediaChannelResponse), (int)ChannelType.GuildMedia)]
 public abstract record ChannelResponse(Snowflake Id);

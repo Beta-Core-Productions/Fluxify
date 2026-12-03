@@ -14,4 +14,7 @@
 
 namespace Fluxify.Rest.Model;
 
-public record ErrorResponse(string Code, string Message, Error[]? Errors, int? RetryAfter, bool? Global);
+/// <summary>
+/// Fluxer may return <c>retry_after</c> as a fractional second (float), not only an int.
+/// </summary>
+public record ErrorResponse(string Code, string Message, Error[]? Errors, double? RetryAfter, bool? Global);

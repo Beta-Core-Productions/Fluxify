@@ -22,6 +22,12 @@ public enum ChannelType
     GroupDm = 3,
     Category = 4,
     GuildAnnouncement = 5,
+    AnnouncementThread = 10,
+    PublicThread = 11,
+    PrivateThread = 12,
+    GuildStageVoice = 13,
+    GuildForum = 15,
+    GuildMedia = 16,
     LinkChannel = 998,
     DmPersonalNotes = 999
 }

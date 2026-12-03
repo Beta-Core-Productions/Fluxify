@@ -14,7 +14,9 @@
 
 using System.Text.Json.Serialization;
 using Fluxify.Dto.Channels.Category;
+using Fluxify.Dto.Channels.Forum;
 using Fluxify.Dto.Channels.LinkChannel;
+using Fluxify.Dto.Channels.Stage;
 using Fluxify.Dto.Channels.Text;
 using Fluxify.Dto.Channels.Text.Announcement;
 using Fluxify.Dto.Channels.Voice;
@@ -27,6 +29,9 @@ namespace Fluxify.Dto.Channels;
 [JsonDerivedType(typeof(ChannelCreateLinkRequest), (int)ChannelType.LinkChannel)]
 [JsonDerivedType(typeof(ChannelCreateVoiceRequest), (int)ChannelType.VoiceChannel)]
 [JsonDerivedType(typeof(ChannelCreateAnnouncementRequest), (int)ChannelType.GuildAnnouncement)]
+[JsonDerivedType(typeof(ChannelCreateStageRequest), (int)ChannelType.GuildStageVoice)]
+[JsonDerivedType(typeof(ChannelCreateForumRequest), (int)ChannelType.GuildForum)]
+[JsonDerivedType(typeof(ChannelCreateMediaRequest), (int)ChannelType.GuildMedia)]
 public abstract record ChannelCreateRequest(
     string Name,
     ChannelPermissionOverwrite[]? PermissionOverwrites

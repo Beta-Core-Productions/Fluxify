@@ -14,8 +14,10 @@
 
 using System.Text.Json.Serialization;
 using Fluxify.Dto.Channels.Category;
+using Fluxify.Dto.Channels.Forum;
 using Fluxify.Dto.Channels.GroupDm;
 using Fluxify.Dto.Channels.LinkChannel;
+using Fluxify.Dto.Channels.Stage;
 using Fluxify.Dto.Channels.Text;
 using Fluxify.Dto.Channels.Text.Announcement;
 using Fluxify.Dto.Channels.Voice;
@@ -29,4 +31,7 @@ namespace Fluxify.Dto.Channels;
 [JsonDerivedType(typeof(ChannelUpdateTextRequest), (int)ChannelType.TextChannel)]
 [JsonDerivedType(typeof(ChannelUpdateLinkRequest), (int)ChannelType.LinkChannel)]
 [JsonDerivedType(typeof(ChannelUpdateAnnouncementRequest), (int)ChannelType.GuildAnnouncement)]
+[JsonDerivedType(typeof(ChannelUpdateStageRequest), (int)ChannelType.GuildStageVoice)]
+[JsonDerivedType(typeof(ChannelUpdateForumRequest), (int)ChannelType.GuildForum)]
+[JsonDerivedType(typeof(ChannelUpdateMediaRequest), (int)ChannelType.GuildMedia)]
 public abstract record ChannelUpdateRequest;
